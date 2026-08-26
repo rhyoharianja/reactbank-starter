@@ -12,6 +12,7 @@ behaviour were extracted from the source site's CSS and markup, not copied from 
 ![ReactBank homepage rendered from the CMS](docs/screenshots/frontend-home.png)
 
 <p>
+  <a href="https://github.com/rhyoharianja/reactbank-starter/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rhyoharianja/reactbank-starter/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15.5-000000?logo=nextdotjs&logoColor=white" />
   <img alt="React" src="https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" />
@@ -237,4 +238,4 @@ If this project saved you time:
 
 ## Licence
 
-MIT
+[MIT](LICENSE)

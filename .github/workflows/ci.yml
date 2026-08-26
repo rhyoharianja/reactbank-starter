@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push supersedes an in-flight run on the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck & build
+    runs-on: ubuntu-latest
+
+    env:
+      # The CMS is not reachable from CI, and it does not need to be: every
+      # fetch in src/lib fails soft, so pages fall back to a clean 404 and the
+      # lists come back empty. Verified locally — a full build against a dead
+      # address still produces all 53 routes. These values only exist so the
+      # code has an address to fail against instead of an undefined one.
+      CMS_URL: http://127.0.0.1:9
+      NEXT_PUBLIC_CMS_URL: http://127.0.0.1:9
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
